@@ -17,7 +17,7 @@ from sklearn.discriminant_analysis import LinearDiscriminantAnalysis as LDA
 from sklearn.pipeline import make_pipeline
 
 dataset = BNCI2014_001()
-dataset.subject_list = dataset.subject_list[:2]  # 2 subjects for a quick test
+dataset.subject_list = dataset.subject_list[:9]  # all 9 subjects
 
 paradigm = LeftRightImagery()
 pipelines = {"CSP+LDA": make_pipeline(CSP(n_components=8), LDA())}
