@@ -1,0 +1,4 @@
+dataset,n_subjects,mean_trials,mean_honest,mean_leaky,mean_inflation,ci95_low,ci95_high,p_wilcoxon,spearman_honest_vs_inflation,p_spearman
+BNCI2014-001,9,288.0,0.8442,0.9197,0.0755,0.024,0.1379,0.0039,-0.95,0.0001
+PhysionetMotorImagery,20,45.0,0.6382,0.969,0.3308,0.2588,0.4002,0.0,-0.7774,0.0001
+Weibo2014,10,158.0,0.8068,0.9589,0.152,0.0747,0.2339,0.002,-0.9758,0.0
