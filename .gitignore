@@ -1,0 +1,6 @@
+mne_data/
+*.gdf
+*.mat
+*.edf
+*.fif
+__pycache__/
