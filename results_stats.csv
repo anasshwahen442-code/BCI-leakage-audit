@@ -1,0 +1,4 @@
+dataset,n_subjects,mean_within,mean_cross_subject,mean_diff,ci95_low,ci95_high,p_wilcoxon,p_permutation,p_wilcoxon_holm,p_permutation_holm
+BNCI2014-001,9,0.8415,0.7716,0.0699,0.0352,0.1147,0.0039,0.0043,0.0117,0.013
+PhysionetMotorImagery,20,0.641,0.6652,-0.0242,-0.1072,0.0508,0.7285,0.5726,0.7285,0.5726
+Weibo2014,10,0.8095,0.7632,0.0463,-0.0058,0.0951,0.0645,0.1189,0.1289,0.2379
