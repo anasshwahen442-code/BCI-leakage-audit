@@ -1,0 +1,10 @@
+subject,n_windows,honest_group_split,leaky_window_split,inflation,overlap_leaky,flag_leaky,overlap_honest,flag_honest
+1,2016,0.8848,0.9032,0.0184,1.0,True,0.0,False
+2,2016,0.5497,0.6519,0.1023,1.0,True,0.0,False
+3,2016,0.9577,0.9606,0.0029,1.0,True,0.0,False
+4,2016,0.7111,0.759,0.0479,1.0,True,0.0,False
+5,2016,0.5616,0.6422,0.0806,1.0,True,0.0,False
+6,2016,0.706,0.7666,0.0606,1.0,True,0.0,False
+7,2016,0.8107,0.8465,0.0357,1.0,True,0.0,False
+8,2016,0.9519,0.9596,0.0076,1.0,True,0.0,False
+9,2016,0.8401,0.8432,0.0032,1.0,True,0.0,False
