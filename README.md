@@ -24,12 +24,12 @@ All data are public and downloaded automatically through MOABB (not included her
 
 | Dataset | MOABB class | Subjects used | Licence / source |
 |---|---|---|---|
-| BCI Competition IV 2a | BNCI2014_001 | 9 | [verify] |
-| Weibo 2014 | Weibo2014 | 10 | [verify] |
+| BCI Competition IV 2a | BNCI2014_001 | 9 | CC BY-ND 4.0 (as listed on NEMAR) |
+| Weibo 2014 | Weibo2014 | 10 | CC0 1.0 (as listed on NEMAR) |
 | EEG Motor Movement/Imagery | PhysionetMI | first 20 | Open Data Commons Attribution v1.0 (PhysioNet) |
 
 Task: left vs right hand imagery. Metric: ROC AUC. Original publications:
-[verify and add].
+see References below.
 
 ## Main results (AUC, mean over subjects)
 
@@ -83,6 +83,15 @@ python riemann_check.py
 ```
 
 First runs download data (about 10 GB in total for the three datasets).
+
+## References
+
+- Tangermann, M. et al. (2012). Review of the BCI Competition IV. Frontiers in Neuroscience, 6, 55. https://doi.org/10.3389/fnins.2012.00055
+- Yi, W. et al. (2014). Evaluation of EEG oscillatory patterns and cognitive process during simple and compound limb motor imagery. PLoS ONE, 9(12). https://doi.org/10.1371/journal.pone.0114853
+- Schalk, G., McFarland, D.J., Hinterberger, T., Birbaumer, N., Wolpaw, J.R. (2004). BCI2000: a general-purpose brain-computer interface (BCI) system. IEEE Transactions on Biomedical Engineering, 51(6), 1034-1043. Dataset: Schalk, G. (2009). EEG Motor Movement/Imagery Dataset (v1.0.0). PhysioNet. https://doi.org/10.13026/C28G6P
+- Jayaram, V., Barachant, A. (2018). MOABB: trustworthy algorithm benchmarking for BCIs. arXiv:1805.06427
+
+Dataset licences above are as listed on the NEMAR / PhysioNet pages; check the original source for the binding terms.
 
 ## Licence
 
