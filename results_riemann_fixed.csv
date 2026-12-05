@@ -1,0 +1,10 @@
+subject,honest,unsup_leak,sup_leak,honest_shuffled,honest_flagged,unsup_shuffled,unsup_flagged,sup_shuffled,sup_flagged
+1,0.9152,0.914,0.9501,0.4998,False,0.4993,False,0.6798,True
+2,0.6293,0.6295,0.7012,0.5075,False,0.5088,False,0.6516,True
+3,0.9927,0.9927,0.9932,0.5155,False,0.5149,False,0.6681,True
+4,0.7852,0.7857,0.8139,0.4631,False,0.4613,False,0.6841,True
+5,0.6358,0.6363,0.7542,0.481,False,0.4813,False,0.6589,True
+6,0.7765,0.7775,0.8382,0.4992,False,0.4995,False,0.6905,True
+7,0.9515,0.9524,0.9577,0.5259,False,0.5253,False,0.7129,True
+8,0.99,0.99,0.9895,0.5032,False,0.5021,False,0.6533,True
+9,0.9317,0.931,0.9318,0.5224,False,0.5225,False,0.6889,True
