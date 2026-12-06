@@ -7,16 +7,20 @@ inflate motor-imagery EEG decoding accuracy, plus a simple label-shuffle
 Author: Anas Shawah'en, Paramedic Department, Prince Hussein Bin Abdullah II
 Academy of Civil Protection, Al-Balqa Applied University, Jordan.
 
-Status: research prototype. Public data only, no patients, no online/real-time
-system, no clinical claims.
+Status: research prototype. Offline analysis of public recordings from healthy
+volunteers; no claims about patients, online (real-time) operation or clinical benefit.
 
 ## What this repository does
 
 1. Compares within-session and cross-subject evaluation (CSP+LDA, AUC).
-2. Measures the inflation caused by one leakage type: fitting CSP on all data
-   (using labels) before cross-validation.
+2. Measures the inflation caused by three leakage types: fitting CSP on all data
+   (using labels) before cross-validation; fitting feature selection with labels before
+   cross-validation (Riemannian model); and splitting overlapping windows of the same
+   trial across train and test.
 3. Provides `leakcheck.py`, a label-shuffle canary: run your whole evaluation on
    shuffled labels. Without real signal the score should sit at chance (0.5).
+4. Provides `groupcheck.py`, a structural check that flags groups (e.g. trials)
+   that appear in both train and test.
 
 ## Data
 
@@ -53,20 +57,34 @@ On BNCI2014-001, inflation shrinks as the number of trials grows:
 0.158 (40 trials), 0.106 (80), 0.084 (160), 0.076 (288).
 Subjects with weaker signal show larger inflation.
 
+Other leakage types (BNCI2014-001, 9 subjects):
+
+| Leakage type | Honest | Leaky | Mean inflation |
+|---|---|---|---|
+| Feature selection fitted with labels before CV (Riemannian tangent space) | 0.845 | 0.881 | 0.036 |
+| Unsupervised tangent-space reference fitted on all data | 0.845 | 0.845 | 0.0001 |
+| Overlapping windows of the same trial split across train/test (CSP+LDA) | 0.775 | 0.815 | 0.040 (95% CI 0.019 to 0.063) |
+
 Canary (shuffled labels): honest pipeline 0.500 (BNCI), 0.497 (Weibo);
 leaky pipeline 0.685 and 0.783. Across 19 subjects the canary flagged the leaky
 pipeline 19/19 times and raised 1 false alarm out of 19 honest runs (BNCI,
-subject 3). A second model (Riemannian tangent space + feature selection,
-BNCI2014-001) showed a smaller inflation (0.036), with 9/9 detections and
-0/9 false alarms.
+subject 3). With the Riemannian model it flagged the label-dependent leaky variant
+9/9 times and the honest and unsupervised variants 0/9 times. The unsupervised
+variant does not use labels, so the canary cannot see it, and it showed no
+measurable effect here. `groupcheck.py` flagged random window splits 9/9 and group
+splits 0/9, which holds by construction.
 
 ## Limitations
 
 - Small samples (9, 10 and 20 subjects); one main model (CSP+LDA) plus one more.
 - The canary detects label-dependent leakage only. It does not detect duplicated
   trials across folds or other leakage that survives label shuffling.
-- Thresholds in `leakcheck.py` are provisional.
+- Thresholds in `leakcheck.py` are provisional. A larger calibration (50 permutations,
+  held-out datasets, `canary_calib.py`) was started but not completed because of
+  hardware limits; no results from it are reported.
 - Cross-subject results depend on dataset size and design; no general rule is claimed.
+- `riemann_check.py` is superseded by `riemann_fix.py`: the earlier version fitted the
+  unsupervised tangent-space reference on all data and called the result "honest".
 
 ## Reproduce
 
@@ -79,7 +97,8 @@ python leak_multi.py
 python leak_subsample.py
 python leak_canary.py
 python validate_leakcheck.py
-python riemann_check.py
+python riemann_fix.py
+python leak_windows.py
 ```
 
 First runs download data (about 10 GB in total for the three datasets).
